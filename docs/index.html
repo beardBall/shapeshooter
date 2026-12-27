@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ShapeShooter · play in your browser</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="menu" class="hidden">
+    <form id="menu-form" class="card" autocomplete="off">
+      <h1 id="title">SHAPESHOOTER</h1>
+      <p class="sub">Jump, duck, dash, shoot. Ten players, one shrinking zone.</p>
+
+      <label>Your name <input id="name" maxlength="12"></label>
+
+      <fieldset class="shapes">
+        <legend>Shape</legend>
+        <label><input type="radio" name="shape" value="0" checked> ■ Square <small>tank: two hits, dash bashes</small></label>
+        <label><input type="radio" name="shape" value="1"> ● Circle <small>runner: fastest, double jump</small></label>
+        <label><input type="radio" name="shape" value="2"> ▲ Triangle <small>sniper: long shots, wall jumps</small></label>
+      </fieldset>
+
+      <div class="row">
+        <button type="submit" data-mode="play" class="primary">Play</button>
+        <button type="button" data-mode="watch">Watch</button>
+        <button type="button" data-mode="bot">Bot</button>
+      </div>
+      <div class="row">
+        <button type="button" data-mode="private">New private room</button>
+        <input id="code" maxlength="4" placeholder="CODE" aria-label="Room code">
+        <button type="button" data-mode="join">Join</button>
+      </div>
+
+      <p id="message" class="message" role="status"></p>
+
+      <details>
+        <summary>Controls</summary>
+        <p><b>Keyboard:</b> A / D or ← → move · W or ↑ jump · S or ↓ duck (twice to drop through) · J or Space shoot ·
+          K or Z grenade (hold to throw further) · L or X time bomb (hold for a longer fuse) · I or C aim up ·
+          U, V or Shift dash · R reload · 1-4 emotes · Esc leaves.</p>
+        <p><b>Touch:</b> put your left thumb anywhere and drag to move, jump and duck. FIRE, JUMP, DASH, GREN, BOMB and
+          SAY are on the right.</p>
+      </details>
+      <details>
+        <summary>Server</summary>
+        <input id="server" aria-label="Server address">
+      </details>
+      <p class="foot"><a href="https://rochiboro.com/games/shapeshooter/">About the game</a> · <a href="https://rochiboro.com/privacy.html">Privacy</a></p>
+    </form>
+  </div>
+
+  <div id="loading">Loading the game…</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
